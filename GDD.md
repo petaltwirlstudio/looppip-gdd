@@ -22,7 +22,7 @@
 ### Em uma frase
 **Looppip** é um jogo de plataforma 2D em pixel art onde uma pequena criatura da natureza volta no tempo usando um **Clone** que repete seus passos de 3 segundos atrás — misturando ação, quebra-cabeças e resgate de abelhas em mundos ameaçados pela ação humana e tecnológica.
 
-![Cenário real de Looppip na floresta](../Assets/Images/sc_W01L01A01.png)
+![Cenário real de Looppip na floresta](gdd-assets/sc_W01L01A01.png)
 *Print real do jogo: Looppip com sua ampulheta na floresta do Mundo 01, próximo a uma abelha.*
 
 ### Ficha Rápida
@@ -57,7 +57,9 @@ flowchart LR
 ## 2. Como o Jogo Funciona e o Clone Temporal
 
 ### Como funciona uma fase (Passo a Passo)
-Cada fase é dividida em áreas conectadas. O objetivo principal é simples de entender logo nos primeiros segundos: **explorar a área, resgatar todas as colmeias de abelhas (geralmente 3) e atravessar a porta de saída que se abre automaticamente**.
+Cada **Mundo** tem **3 Leveis**, e cada **Level** é dividido em **3 áreas (fases)** conectadas — sendo a última área do Level 03 sempre a luta contra o **Chefe (Boss)** daquele mundo.
+
+Em cada área comum, o objetivo principal é simples de entender logo nos primeiros segundos: **explorar o cenário, resgatar as 3 colmeias de abelhas e atravessar a porta de saída que se abre automaticamente**. Além disso, cada área conta com **3 chaves do Mini-Game 01** e **algumas flores especiais (moedas de skin)** escondidas pelo caminho.
 
 ```mermaid
 flowchart TD
@@ -68,8 +70,9 @@ flowchart TD
     Bees -- "Sim" --> Door["Porta de saída abre!"]
     Door --> Next(["Avança para a próxima área"])
 
-    Explore -. "Opcional" .-> Keys["3 Chaves na área"]
-    Keys -.-> Portal["Abre Portal do Mini-Game<br/>(volta ao mesmo lugar)"]
+    Explore -. "Opcional" .-> Keys["3 Chaves do Mini-Game 01"]
+    Keys -.-> Portal["Abre Portal do Mini-Game 01<br/>(volta ao mesmo lugar)"]
+    Explore -. "Opcional" .-> Flowers["Flores Especiais<br/>(Moedas de Skin)"]
     Explore -. "Opcional" .-> Seed["Resgata Semente NPC"]
     Seed -.-> Garden["Planta no Jardim (Harvest)"]
 ```
@@ -139,7 +142,7 @@ flowchart LR
 ### Poderes e Skins
 - **Pena de Vento (Poder do Mundo 01):** Muda o visual de Looppip, libera rajadas de vento à distância, permite Chute Lateral no ar, protege o Pisão contra fogo e funciona como um escudo extra.
 - **Poderes dos Mundos 02, 03 e 04:** `[A definir]`
-- **Skins:** Looppip pode vestir diferentes visuais (mostrados na vitrine ao final da Demo). A folhinha na cabeça aparece sempre que ele não estiver usando chapéu de cogumelo.
+- **Skins:** Looppip pode vestir diferentes visuais (mostrados na vitrine ao final da Demo), desbloqueados com as **Flores Especiais (moedas de skin)** coletadas nas áreas. A folhinha na cabeça aparece sempre que ele não estiver usando chapéu de cogumelo.
 
 ### O Jardim de Sementes (Sistema de Colheita)
 Durante as fases, o jogador encontra **Sementes amigáveis** passeando pelo cenário. Ao conversar e resgatá-las, elas vão para o Jardim, onde podem ser plantadas para gerar recompensas recorrentes:
@@ -168,6 +171,21 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 
 ![Jornada visual pelos 4 mundos de Looppip](gdd-assets/mundos-jornada.svg)
 
+### Estrutura Padrão de Mundos, Leveis e Áreas
+Todo mundo da campanha segue a mesma organização para manter ritmo, progressão clara e recompensas consistentes:
+
+```mermaid
+flowchart LR
+    W(["1 Mundo<br/>(3 Leveis · 9 Áreas)"]) --> L1["Level 01<br/>3 Áreas"]
+    L1 --> L2["Level 02<br/>3 Áreas"]
+    L2 --> L3["Level 03<br/>2 Áreas + Área 03: Boss"]
+```
+
+- **3 Leveis por Mundo:** Cada mundo possui exatamente **3 Leveis** (totalizando 9 áreas).
+- **3 Áreas (fases) por Level:** Cada Level é dividido em **3 áreas** sequenciais.
+- **Chefe no encerramento:** A **última área do Level 03 (Área 03)** é sempre reservada para a **luta contra o Boss** daquele mundo.
+- **Conteúdo padrão de cada área:** **3 colmeias** (obrigatórias para abrir a saída), **3 chaves do Mini-Game 01** e **algumas flores especiais (moedas de skin)**.
+
 ---
 
 ### Mundo 01 — Lar em Chamas *(Em Produção / Presente na Demo)*
@@ -175,13 +193,13 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 - **Tema Principal:** Incêndios florestais e proteção da natureza.
 - **Inimigos:** Criaturas de fogo (patrulheiros e atiradores de bolas de fogo) e o chefe **Fire God**.
 - **Mecânicas de Destaque:** Plantas que cospem bombas d'água para apagar incêndios e derrotar inimigos, botões coloridos, portões temporizados e enchentes que liberam áreas de natação.
-- **Fases:**
+- **Leveis e Áreas:**
   - **Tutorial:** 3 áreas curtas ensinando pulo, Clone, Rewind (com câmera lenta se o jogador cair!) e resgate de abelhas.
-  - **Fase 01:** 2 áreas de floresta + 1 área de caverna.
-  - **Fase 02:** 2 áreas de caverna + 1 Área Bônus (que encerra a Demo).
-  - **Fase 03:** `[A definir]`
+  - **Level 01 (3 áreas):** 2 áreas de floresta + 1 área de caverna.
+  - **Level 02 (3 áreas):** 2 áreas de caverna + 1 Área Bônus (que encerra a Demo).
+  - **Level 03 (3 áreas):** 2 áreas `[A definir]` + **Área 03: Luta contra o Boss (Fire God)**.
 
-![Arte da tela inicial mostrando a floresta em chamas](../Assets/Sprites/UI/MainScreen/main-screen_bg2.png)
+![Arte da tela inicial mostrando a floresta em chamas](gdd-assets/main-screen_bg2.png)
 *Arte da tela inicial retratando o contraste entre a floresta viva e as chamas ao fundo.*
 
 ---
@@ -191,7 +209,7 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 - **Tema Principal:** **Poluição dos mares e do ar.**
 - **Inimigos:** **Slimes de lodo** formados pela sujeira acumulada no oceano.
 - **Poder Elementar / Upgrade:** `[A definir]`
-- **Fases e Áreas:** `[A definir]`
+- **Leveis e Áreas:** 3 Leveis × 3 áreas *(Área 03 do Level 03 = Luta contra o Boss)* — `[Detalhes: A definir]`
 - **Chefe do Mundo 02:** `[A definir]`
 - **Mecânicas Exclusivas & Puzzles:** `[A definir]`
 - **Trilha Sonora & Ambiência:** `[A definir]`
@@ -203,7 +221,7 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 - **Tema Principal:** **Desmatamento e industrialização descontrolada.**
 - **Inimigos:** **Monstros feitos de mecanismos e maquinários**, inspirados em ferramentas industriais (serras, prensas, engrenagens, etc.).
 - **Poder Elementar / Upgrade:** `[A definir]`
-- **Fases e Áreas:** `[A definir]`
+- **Leveis e Áreas:** 3 Leveis × 3 áreas *(Área 03 do Level 03 = Luta contra o Boss)* — `[Detalhes: A definir]`
 - **Chefe do Mundo 03:** `[A definir]`
 - **Mecânicas Exclusivas & Puzzles:** `[A definir]`
 - **Trilha Sonora & Ambiência:** `[A definir]`
@@ -215,7 +233,7 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 - **Tema Principal:** **O avanço da Inteligência Artificial.**
 - **Inimigos:** **IAs sofisticadas que copiam o comportamento do jogador** e executam **movimentos complexos** (testando tudo que o jogador aprendeu sobre movimentação e Clone Temporal).
 - **Poder Elementar / Upgrade:** `[A definir]`
-- **Fases e Áreas:** `[A definir]`
+- **Leveis e Áreas:** 3 Leveis × 3 áreas *(Área 03 do Level 03 = Luta contra o Boss)* — `[Detalhes: A definir]`
 - **Chefe do Mundo 04:** `[A definir]`
 - **Mecânicas Exclusivas & Puzzles:** `[A definir]`
 - **Trilha Sonora & Ambiência:** `[A definir]`
@@ -240,9 +258,9 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 
 ### Itens para Coletar nas Fases
 - **Colmeias (3 por área):** Objetivo principal. Ao tocar, 5 abelhas voam até o contador da tela; resgatar todas abre a porta de saída.
+- **Chaves do Mini-Game 01 (3 por área):** Juntar as 3 abre um portal especial para o Mini-Game 01 (Roleta das 8 Caixas).
+- **Flores Especiais / Flores Roxas (algumas por área — Moedas de Skin):** Itens secretos escondidos pelo cenário usados como **moedas para desbloquear skins** — emitem um som suave quando aparecem na tela para dar uma dica ao jogador.
 - **Moedas Comuns:** Coletadas pelo caminho, de inimigos derrotados e de cogumelos.
-- **Chaves de Mini-Game (3 por área):** Juntar as 3 abre um portal especial para o Mini-Game das Caixas.
-- **Flores Roxas:** Itens secretos bem escondidos — emitem um som suave quando aparecem na tela para dar uma dica ao jogador.
 - **Cogumelos de Cenário:** Escolha divertida! Pular em cima ou dar Pisão solta várias moedas; apertar Ação ao lado transforma o cogumelo em **chapéu-escudo**.
 
 ### Inimigos por Mundo
@@ -263,7 +281,7 @@ A campanha acompanha Looppip por **4 mundos**, cada um representando uma ameaça
 
 ## 6. Direção de Arte & Pixel Art
 
-![Print real do jogo mostrando a interface na tela](../Assets/Images/sc_W01L02A01.png)
+![Print real do jogo mostrando a interface na tela](gdd-assets/sc_W01L02A01.png)
 *Print real mostrando a leitura limpa da interface: rosto e 4 folhas de vida à esquerda, moedas e colmeias (0/3) à direita.*
 
 ### Regras Visuais Essenciais para a Equipe de Arte

@@ -603,7 +603,7 @@
         </div>
 
         <div class="visual-box">
-          <img class="pixel" src="../Assets/Images/sc_W01L01A01.png" alt="Print real do jogo Looppip na floresta" />
+          <img class="pixel" src="gdd-assets/sc_W01L01A01.png" alt="Print real do jogo Looppip na floresta" />
           <div class="visual-caption">Print real do jogo: Looppip com sua ampulheta na floresta do Mundo 01 (clique para ampliar).</div>
         </div>
 
@@ -682,8 +682,8 @@
               <span>Uma seta pisca na borda da tela com aviso sonoro indicando o caminho de volta.</span>
             </div>
             <div class="flow-branch">
-              <span class="badge badge-violet">Extras opcionais</span>
-              <span><strong>3 Chaves</strong> abrem o Portal do Mini-Game · <strong>Sementes</strong> vão para o Jardim.</span>
+              <span class="badge badge-violet">Extras por área</span>
+              <span><strong>3 Chaves do Mini-Game 01</strong> abrem o Portal · <strong>Flores Especiais</strong> (moedas de skin) · <strong>Sementes</strong> vão para o Jardim.</span>
             </div>
           </div>
         </div>
@@ -772,7 +772,7 @@
             <ul>
               <li><strong>Pena de Vento (Mundo 01):</strong> Libera rajadas de vento à distância, Chute Lateral no ar, protege o Pisão contra fogo e dá 1 escudo extra.</li>
               <li><strong>Poderes dos Mundos 02–04:</strong> <span class="badge badge-tbd">A definir</span></li>
-              <li><strong>Skins:</strong> Diferentes visuais para Looppip (exibidos na vitrine ao final da Demo). A folhinha aparece quando está sem chapéu de cogumelo.</li>
+              <li><strong>Skins:</strong> Diferentes visuais para Looppip (exibidos na vitrine ao final da Demo), desbloqueados com as <strong>Flores Especiais (moedas de skin)</strong> coletadas nas áreas. A folhinha aparece quando está sem chapéu de cogumelo.</li>
             </ul>
           </div>
           <div class="card">
@@ -805,6 +805,27 @@
           <div class="visual-caption">Evolução temática dos 4 mundos: dos incêndios florestais até o avanço da Inteligência Artificial.</div>
         </div>
 
+        <div class="flowchart">
+          <div class="flowchart-title">Estrutura Padrão de Cada Mundo (3 Leveis · 9 Áreas)</div>
+          <div class="flow-row">
+            <div class="flow-node start">Level 01<small>3 Áreas (fases)</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Level 02<small>3 Áreas (fases)</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node decision">Level 03<small>2 Áreas + Área 03: Boss</small></div>
+          </div>
+          <div class="flow-branches">
+            <div class="flow-branch">
+              <span class="badge badge-leaf">Em cada Área</span>
+              <span><strong>3 Colmeias</strong> (abrem a porta de saída) · <strong>3 Chaves do Mini-Game 01</strong> · <strong>Algumas Flores Especiais</strong> (moedas de skin).</span>
+            </div>
+            <div class="flow-branch">
+              <span class="badge badge-accent">Regra do Chefe</span>
+              <span>Todo mundo tem <strong>3 Leveis</strong> e a <strong>última área do Level 03</strong> é sempre a luta contra o <strong>Boss</strong> daquele mundo.</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Mundo 01 -->
         <details class="world-card" open>
           <summary>
@@ -815,11 +836,11 @@
             <div class="world-grid" style="margin-bottom:12px;">
               <div class="world-info"><strong>Tema Principal</strong>Incêndios florestais ameaçando o lar da natureza.</div>
               <div class="world-info"><strong>Inimigos & Chefe</strong>Criaturas de fogo (patrulheiro e atirador) e o chefe <strong>Fire God</strong> (derrotado com 5 golpes de água).</div>
-              <div class="world-info"><strong>Fases na Demo</strong>Tutorial (3 áreas) · Fase 01 (2 floresta + 1 caverna) · Fase 02 (2 caverna + Área Bônus).</div>
-              <div class="world-info tbd"><strong>Fase 03</strong>[A definir]</div>
+              <div class="world-info"><strong>Leveis na Demo</strong>Tutorial (3 áreas) · Level 01 (2 floresta + 1 caverna) · Level 02 (2 caverna + Área Bônus).</div>
+              <div class="world-info tbd"><strong>Level 03 (3 áreas)</strong>2 áreas [A definir] + Área 03: Luta contra o Boss (Fire God).</div>
             </div>
             <div class="visual-box" style="margin:0;">
-              <img class="pixel" src="../Assets/Sprites/UI/MainScreen/main-screen_bg2.png" alt="Arte da tela inicial mostrando floresta em chamas" />
+              <img class="pixel" src="gdd-assets/main-screen_bg2.png" alt="Arte da tela inicial mostrando floresta em chamas" />
               <div class="visual-caption">Arte da tela inicial: a floresta em paz à direita contrastando com o incêndio ao fundo.</div>
             </div>
           </div>
@@ -837,7 +858,7 @@
               <div class="world-info"><strong>Tema Principal</strong>Poluição dos mares e do ar.</div>
               <div class="world-info"><strong>Inimigos</strong><strong>Slimes de lodo</strong> formados pela sujeira acumulada no oceano.</div>
               <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
-              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Leveis, Áreas e Chefe</strong>3 Leveis × 3 áreas (Área 03 do Level 03 = Boss) · [Detalhes: A definir]</div>
               <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
             </div>
           </div>
@@ -855,7 +876,7 @@
               <div class="world-info"><strong>Tema Principal</strong>Desmatamento e industrialização descontrolada.</div>
               <div class="world-info"><strong>Inimigos</strong><strong>Monstros feitos de mecanismos e maquinários</strong>, baseados em ferramentas industriais.</div>
               <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
-              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Leveis, Áreas e Chefe</strong>3 Leveis × 3 áreas (Área 03 do Level 03 = Boss) · [Detalhes: A definir]</div>
               <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
             </div>
           </div>
@@ -873,7 +894,7 @@
               <div class="world-info"><strong>Tema Principal</strong>O avanço da Inteligência Artificial.</div>
               <div class="world-info"><strong>Inimigos</strong><strong>IAs sofisticadas</strong> que copiam o comportamento do jogador e executam movimentos complexos.</div>
               <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
-              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Leveis, Áreas e Chefe</strong>3 Leveis × 3 áreas (Área 03 do Level 03 = Boss) · [Detalhes: A definir]</div>
               <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
             </div>
           </div>
@@ -899,6 +920,16 @@
             <span class="badge badge-leaf">Game Design</span>
             <span class="badge badge-violet">Pixel Art</span>
           </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Itens para Coletar em Cada Área</h3>
+          <ul>
+            <li><strong>Colmeias (3 por área):</strong> Objetivo principal — resgatar todas abre automaticamente a porta de saída.</li>
+            <li><strong>Chaves do Mini-Game 01 (3 por área):</strong> Juntar as 3 abre o portal para o Mini-Game 01 (Roleta das 8 Caixas).</li>
+            <li><strong>Flores Especiais / Flores Roxas (algumas por área — Moedas de Skin):</strong> Itens secretos escondidos usados como <strong>moedas para desbloquear skins</strong>; emitem som suave quando aparecem na tela.</li>
+            <li><strong>Moedas Comuns & Cogumelos de Cenário:</strong> Moedas pelo caminho; cogumelos podem virar moedas (pulo/pisão) ou <strong>chapéu-escudo</strong> (Ação).</li>
+          </ul>
         </div>
 
         <div class="table-wrap">
@@ -935,7 +966,7 @@
         </div>
 
         <div class="visual-box">
-          <img class="pixel" src="../Assets/Images/sc_W01L02A01.png" alt="Print real do jogo mostrando HUD e cenário" />
+          <img class="pixel" src="gdd-assets/sc_W01L02A01.png" alt="Print real do jogo mostrando HUD e cenário" />
           <div class="visual-caption">Print real: leitura limpa da interface (rosto e 4 folhas de vida à esquerda; moedas e colmeias à direita).</div>
         </div>
 
