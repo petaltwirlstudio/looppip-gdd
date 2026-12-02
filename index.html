@@ -337,6 +337,71 @@
       text-align: center;
     }
 
+    /* Compact Screenshot Banners with Transparent Bottom Gradient */
+    .visual-banner {
+      position: relative;
+      height: 190px;
+      padding: 0;
+      margin: 16px 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .world-body .visual-banner { height: 165px; margin: 0; }
+    .visual-banner:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+    .visual-banner img.pixel {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 0;
+      image-rendering: pixelated;
+      -webkit-mask-image: linear-gradient(to bottom, #000 42%, rgba(0, 0, 0, 0.55) 74%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 42%, rgba(0, 0, 0, 0.55) 74%, transparent 100%);
+      transition: transform 0.45s var(--ease);
+    }
+    .visual-banner img.pixel.pos-top { object-position: center top; }
+    .visual-banner:hover img.pixel { transform: scale(1.03); }
+    .visual-banner .banner-zoom {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(13, 18, 16, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e8efe9;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.82;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .visual-banner:hover .banner-zoom { opacity: 1; transform: translateY(-1px); }
+    .visual-banner .visual-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 28px 16px 11px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: linear-gradient(to top, var(--bg-card) 18%, transparent 100%);
+      pointer-events: none;
+    }
+
     /* Visual Flowcharts (pure HTML/CSS, works 100% offline) */
     .flowchart {
       background: var(--bg-card);
@@ -602,9 +667,10 @@
           </div>
         </div>
 
-        <div class="visual-box">
+        <div class="visual-banner">
           <img class="pixel" src="gdd-assets/sc_W01L01A01.png" alt="Print real do jogo Looppip na floresta" />
-          <div class="visual-caption">Print real do jogo: Looppip com sua ampulheta na floresta do Mundo 01 (clique para ampliar).</div>
+          <span class="banner-zoom">⤢ Ampliar</span>
+          <div class="visual-caption">Print real do jogo: Looppip com sua ampulheta na floresta do Mundo 01.</div>
         </div>
 
         <div class="grid-2">
@@ -839,8 +905,9 @@
               <div class="world-info"><strong>Leveis na Demo</strong>Tutorial (3 áreas) · Level 01 (2 floresta + 1 caverna) · Level 02 (2 caverna + Área Bônus).</div>
               <div class="world-info tbd"><strong>Level 03 (3 áreas)</strong>2 áreas [A definir] + Área 03: Luta contra o Boss (Fire God).</div>
             </div>
-            <div class="visual-box" style="margin:0;">
+            <div class="visual-banner">
               <img class="pixel" src="gdd-assets/main-screen_bg2.png" alt="Arte da tela inicial mostrando floresta em chamas" />
+              <span class="banner-zoom">⤢ Ampliar</span>
               <div class="visual-caption">Arte da tela inicial: a floresta em paz à direita contrastando com o incêndio ao fundo.</div>
             </div>
           </div>
@@ -965,8 +1032,9 @@
           <div class="role-tags"><span class="badge badge-violet">Pixel Art</span></div>
         </div>
 
-        <div class="visual-box">
-          <img class="pixel" src="gdd-assets/sc_W01L02A01.png" alt="Print real do jogo mostrando HUD e cenário" />
+        <div class="visual-banner">
+          <img class="pixel pos-top" src="gdd-assets/sc_W01L02A01.png" alt="Print real do jogo mostrando HUD e cenário" />
+          <span class="banner-zoom">⤢ Ampliar</span>
           <div class="visual-caption">Print real: leitura limpa da interface (rosto e 4 folhas de vida à esquerda; moedas e colmeias à direita).</div>
         </div>
 
@@ -1147,8 +1215,10 @@
     // Lightbox nos prints do jogo
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('img.pixel').forEach(img => {
-      img.addEventListener('click', () => {
+    document.querySelectorAll('.visual-banner').forEach(banner => {
+      const img = banner.querySelector('img.pixel');
+      if (!img) return;
+      banner.addEventListener('click', () => {
         lbImg.src = img.src;
         lb.classList.add('open');
       });
