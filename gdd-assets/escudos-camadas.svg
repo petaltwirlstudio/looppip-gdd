@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 155" width="100%" height="auto" role="img" aria-label="Ordem de absorção de dano: Escudos e Vida de Looppip">
+  <rect width="760" height="155" rx="14" fill="#141c18"/>
+  <text x="20" y="26" fill="#e8efe9" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">COMO FUNCIONA A PROTEÇÃO DE LOOPPIP (DO ESCUDO MAIS FORTE ATÉ A VIDA)</text>
+  <text x="20" y="43" fill="#98aba0" font-family="Inter,Segoe UI,sans-serif" font-size="11">Quando Looppip leva um golpe, o jogo protege sua vida nesta ordem exata (exceto cair em abismos):</text>
+
+  <!-- Caixas em sequência -->
+  <g font-family="Inter,Segoe UI,sans-serif" text-anchor="middle">
+    <!-- 1 -->
+    <rect x="20" y="62" width="108" height="68" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="74" y="84" fill="#ddd6fe" font-size="11" font-weight="700">1º Cogumelo</text>
+    <text x="74" y="100" fill="#a78bfa" font-size="12" font-weight="800">MASTER</text>
+    <text x="74" y="118" fill="#cbd5e1" font-size="10">Aguenta 5 golpes</text>
+
+    <text x="139" y="100" fill="#6c8075" font-size="14" font-weight="700">→</text>
+
+    <!-- 2 -->
+    <rect x="150" y="62" width="108" height="68" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="204" y="84" fill="#fde68a" font-size="11" font-weight="700">2º Cogumelo</text>
+    <text x="204" y="100" fill="#f59e0b" font-size="12" font-weight="800">MEGA</text>
+    <text x="204" y="118" fill="#cbd5e1" font-size="10">Vira Super</text>
+
+    <text x="269" y="100" fill="#6c8075" font-size="14" font-weight="700">→</text>
+
+    <!-- 3 -->
+    <rect x="280" y="62" width="108" height="68" rx="10" fill="#422006" stroke="#f4b942" stroke-width="1.5"/>
+    <text x="334" y="84" fill="#fef08a" font-size="11" font-weight="700">3º Cogumelo</text>
+    <text x="334" y="100" fill="#f4b942" font-size="12" font-weight="800">SUPER</text>
+    <text x="334" y="118" fill="#cbd5e1" font-size="10">Vira Normal</text>
+
+    <text x="399" y="100" fill="#6c8075" font-size="14" font-weight="700">→</text>
+
+    <!-- 4 -->
+    <rect x="410" y="62" width="96" height="68" rx="10" fill="#2c1d18" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="458" y="84" fill="#fecdd3" font-size="11" font-weight="700">4º Cogumelo</text>
+    <text x="458" y="100" fill="#fb7185" font-size="12" font-weight="800">NORMAL</text>
+    <text x="458" y="118" fill="#cbd5e1" font-size="10">Quebra</text>
+
+    <text x="517" y="100" fill="#6c8075" font-size="14" font-weight="700">→</text>
+
+    <!-- 5 -->
+    <rect x="528" y="62" width="96" height="68" rx="10" fill="#0c2d3e" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="576" y="84" fill="#bae6fd" font-size="11" font-weight="700">5º Poder</text>
+    <text x="576" y="100" fill="#38bdf8" font-size="12" font-weight="800">PENA</text>
+    <text x="576" y="118" fill="#cbd5e1" font-size="10">Perde o poder</text>
+
+    <text x="635" y="100" fill="#6c8075" font-size="14" font-weight="700">→</text>
+
+    <!-- 6 -->
+    <rect x="646" y="62" width="94" height="68" rx="10" fill="#143321" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="693" y="84" fill="#bbf7d0" font-size="11" font-weight="700">6º Vida</text>
+    <text x="693" y="100" fill="#4ade80" font-size="12" font-weight="800">4 FOLHAS</text>
+    <text x="693" y="118" fill="#cbd5e1" font-size="10">0 = Checkpoint</text>
+  </g>
+
+  <!-- Pulso animado percorrendo as camadas -->
+  <circle cx="74" cy="140" r="4" fill="#4ade80">
+    <animate attributeName="cx" values="74;204;334;458;576;693" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#a78bfa;#f59e0b;#f4b942;#fb7185;#38bdf8;#4ade80" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

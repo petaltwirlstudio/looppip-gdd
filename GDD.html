@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDD — Looppip</title>
+  <style>
+    :root {
+      --bg: #0d1210;
+      --bg-elevated: #141c18;
+      --bg-card: #19231e;
+      --bg-card-hover: #1f2b25;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #e8efe9;
+      --text-muted: #9eb1a6;
+      --text-dim: #6f8478;
+      --accent: #f4b942;
+      --accent-soft: rgba(244, 185, 66, 0.14);
+      --leaf: #4ade80;
+      --leaf-soft: rgba(74, 222, 128, 0.14);
+      --time: #38bdf8;
+      --time-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --sidebar-w: 280px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8f6;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f5f1;
+      --border: rgba(16, 32, 24, 0.09);
+      --border-strong: rgba(16, 32, 24, 0.18);
+      --text: #14221b;
+      --text-muted: #4b6155;
+      --text-dim: #73887d;
+      --accent: #c98a0e;
+      --accent-soft: rgba(201, 138, 14, 0.12);
+      --leaf: #15803d;
+      --leaf-soft: rgba(21, 128, 61, 0.11);
+      --time: #0284c7;
+      --time-soft: rgba(2, 132, 199, 0.11);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.11);
+      --danger: #be123c;
+      --danger-soft: rgba(190, 18, 60, 0.1);
+      --shadow: 0 8px 24px rgba(16, 32, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, var(--time-soft), transparent 60%),
+        radial-gradient(700px 450px at 15% 0%, var(--leaf-soft), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--leaf), var(--accent), var(--time));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      z-index: 200;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--leaf), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0d1210;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(74, 222, 128, 0.25);
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: all 0.2s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .search-box input:focus { border-color: var(--time); box-shadow: 0 0 0 3px var(--time-soft); }
+    .search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 11px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .sidebar-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+      border-left: 2px solid transparent;
+    }
+    .nav-link:hover { background: var(--bg-card); color: var(--text); }
+    .nav-link.active { background: var(--leaf-soft); color: var(--leaf); border-left-color: var(--leaf); font-weight: 600; }
+    .nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.7; }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 36px 48px 80px;
+      max-width: 1120px;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hero h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero p { color: var(--text-muted); font-size: 15px; max-width: 740px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-leaf { background: var(--leaf-soft); color: var(--leaf); border-color: rgba(74,222,128,0.25); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(244,185,66,0.25); }
+    .badge-time { background: var(--time-soft); color: var(--time); border-color: rgba(56,189,248,0.25); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(167,139,250,0.25); }
+    .badge-tbd { background: var(--danger-soft); color: var(--danger); border-color: rgba(251,113,133,0.25); }
+
+    /* Sections */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section {
+      margin-bottom: 46px;
+      scroll-margin-top: 28px;
+      animation: fadeUp 0.28s var(--ease);
+    }
+    .section.hidden-role,
+    .section.hidden-search { display: none; }
+    .nav-list li.hidden-nav { display: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+    .section-title .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .role-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card p, .card li { font-size: 13.5px; color: var(--text-muted); }
+    .card ul, .card ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .card strong { color: var(--text); }
+
+    /* Visual Figures (Screenshots & Animated SVGs) */
+    .visual-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+    .visual-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .visual-box img.pixel {
+      image-rendering: pixelated;
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease);
+    }
+    .visual-box img.pixel:hover { transform: scale(1.01); }
+    .visual-caption {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Visual Flowcharts (pure HTML/CSS, works 100% offline) */
+    .flowchart {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .flowchart-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow-node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .flow-node:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .flow-node small { display: block; font-weight: 400; color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+    .flow-node.start { border-color: var(--leaf); background: var(--leaf-soft); color: var(--leaf); }
+    .flow-node.decision { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); border-style: dashed; }
+    .flow-node.alt { border-color: var(--time); background: var(--time-soft); color: var(--time); }
+    .flow-node.danger { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .flow-arrow { color: var(--text-dim); font-weight: 700; font-size: 15px; user-select: none; }
+    .flow-branches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .flow-branch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Callout */
+    .callout {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 3px solid var(--time);
+      background: var(--time-soft);
+      font-size: 13.5px;
+      color: var(--text);
+      margin: 14px 0;
+    }
+    .callout.warn { border-left-color: var(--accent); background: var(--accent-soft); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(128, 128, 128, 0.15);
+      color: var(--text);
+    }
+
+    /* World Accordion Cards */
+    details.world-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease);
+    }
+    details.world-card[open] { border-color: var(--border-strong); }
+    details.world-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      user-select: none;
+      transition: background 0.2s var(--ease);
+    }
+    details.world-card summary:hover { background: var(--bg-card-hover); }
+    details.world-card summary::-webkit-details-marker { display: none; }
+    .world-body { padding: 14px 20px 18px; border-top: 1px solid var(--border); }
+    .world-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .world-info {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .world-info.tbd { border-style: dashed; border-color: var(--border-strong); color: var(--text-dim); }
+    .world-info strong { display: block; color: var(--text); font-size: 12px; margin-bottom: 3px; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: grid; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      image-rendering: pixelated;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }
+      .main { margin-left: 0; padding: 24px 18px 64px; }
+      .mobile-bar { display: flex; }
+      .grid-2, .grid-3, .world-grid, .flow-branches { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;">
+      <div class="brand-logo" style="width:28px;height:28px;font-size:13px;">L</div>
+      Looppip — GDD
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="icon-btn" id="theme-toggle-mobile" title="Alternar tema">☀</button>
+      <button class="icon-btn" id="menu-toggle" title="Abrir menu">☰</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-title">
+          <div class="brand-logo">L</div>
+          <div>
+            <h1>Looppip</h1>
+            <span>Guia Oficial · v0.4.0-alpha.3</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Alternar tema claro/escuro">☀</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Buscar no GDD..." autocomplete="off" />
+      </div>
+
+      <div>
+        <div class="sidebar-label">Filtrar por Área</div>
+        <div class="role-pills" id="role-pills">
+          <button class="pill active" data-role="all">Todos</button>
+          <button class="pill" data-role="marketing">Marketing</button>
+          <button class="pill" data-role="gd">Game Design</button>
+          <button class="pill" data-role="art">Pixel Art</button>
+          <button class="pill" data-role="audio">Áudio</button>
+          <button class="pill" data-role="dev">Programação</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-label">Seções</div>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#s1"><span class="nav-num">01</span> O Jogo & Marketing</a></li>
+          <li><a class="nav-link" href="#s2"><span class="nav-num">02</span> Como Funciona & Tempo</a></li>
+          <li><a class="nav-link" href="#s3"><span class="nav-num">03</span> Looppip, Escudos & Jardim</a></li>
+          <li><a class="nav-link" href="#s4"><span class="nav-num">04</span> Os 4 Mundos & Fases</a></li>
+          <li><a class="nav-link" href="#s5"><span class="nav-num">05</span> Itens, Inimigos & Mini-Games</a></li>
+          <li><a class="nav-link" href="#s6"><span class="nav-num">06</span> Direção de Arte & Pixel Art</a></li>
+          <li><a class="nav-link" href="#s7"><span class="nav-num">07</span> Áudio e Música</a></li>
+          <li><a class="nav-link" href="#s8"><span class="nav-num">08</span> Guia Técnico (Dev)</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-meta">
+          <span class="badge badge-leaf">Petal Twirl Studio</span>
+          <span class="badge badge-accent">Steam · AppID 3254910</span>
+          <span class="badge badge-time">PC & Navegador (WebGL)</span>
+          <span class="badge badge-violet">5 Idiomas Prontos na Demo</span>
+        </div>
+        <h2>Looppip</h2>
+        <p>
+          Um jogo de plataforma 2D em pixel art onde uma pequena criatura da natureza volta no tempo usando um <strong>Clone Temporal</strong> que repete seus passos de 3 segundos atrás — misturando ação, quebra-cabeças e resgate de abelhas em 4 mundos ameaçados pela ação humana e tecnológica.
+        </p>
+      </header>
+
+      <!-- 01. O Jogo & Marketing -->
+      <section class="section" id="s1" data-roles="marketing gd">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">01</span> O Jogo & Marketing</h2>
+          <div class="role-tags">
+            <span class="badge badge-accent">Marketing</span>
+            <span class="badge badge-leaf">Game Design</span>
+          </div>
+        </div>
+
+        <div class="visual-box">
+          <img class="pixel" src="../Assets/Images/sc_W01L01A01.png" alt="Print real do jogo Looppip na floresta" />
+          <div class="visual-caption">Print real do jogo: Looppip com sua ampulheta na floresta do Mundo 01 (clique para ampliar).</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>O que faz Looppip se destacar?</h3>
+            <ul>
+              <li><strong>Jogue com seu próprio passado:</strong> O Clone Temporal é uma ferramenta viva que você congela, chama e usa como teleporte.</li>
+              <li><strong>Mensagem ecológica e atual:</strong> A jornada vai de incêndios florestais e poluição marinha até fábricas e o avanço da Inteligência Artificial.</li>
+              <li><strong>Acolhedor e cheio de segredos:</strong> Abelhas fofas, chapéus de cogumelo, sementes plantáveis, mini-games e skins colecionáveis.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ficha Rápida para Divulgação</h3>
+            <ul>
+              <li><strong>Estilo:</strong> Plataforma 2D de ação e quebra-cabeças em pixel art vibrante.</li>
+              <li><strong>Plataformas:</strong> PC (Steam — AppID <code>3254910</code>) e WebGL (Spawndd).</li>
+              <li><strong>Idiomas (Demo):</strong> Português (BR), Inglês, Espanhol, Chinês Simplificado e Tradicional.</li>
+              <li><strong>Público:</strong> Fãs de jogos indie 2D charmosos e criativos (classificação livre).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flowchart">
+          <div class="flowchart-title">Fluxo da Jornada do Jogador (Demo → Jogo Completo)</div>
+          <div class="flow-row">
+            <div class="flow-node start">Tela Inicial<small>Idioma + Aviso</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Tutorial<small>3 áreas guiadas</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Mundo 01<small>Lar em Chamas (Demo)</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node alt">Mundo 02<small>Praia e Mar Poluídos</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node alt">Mundo 03<small>Floresta Industrial</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node alt">Mundo 04<small>Era da IA</small></div>
+          </div>
+          <div class="flow-branches">
+            <div class="flow-branch">
+              <span class="badge badge-accent">Na Demo</span>
+              <span>Ao terminar o Mundo 01 (Área Bônus), o jogador vai para a <strong>Tela de Agradecimento</strong> com vitrine de skins e chamada para Wishlist.</span>
+            </div>
+            <div class="flow-branch">
+              <span class="badge badge-leaf">No Jogo Completo</span>
+              <span>Os mundos se conectam por um mapa central (Hub) e pelo Jardim de Sementes.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Como Funciona & Tempo -->
+      <section class="section" id="s2" data-roles="gd marketing">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">02</span> Como o Jogo Funciona & Clone Temporal</h2>
+          <div class="role-tags">
+            <span class="badge badge-leaf">Game Design</span>
+            <span class="badge badge-accent">Marketing</span>
+          </div>
+        </div>
+
+        <div class="flowchart">
+          <div class="flowchart-title">Fluxo Principal de uma Fase</div>
+          <div class="flow-row">
+            <div class="flow-node start">Entra na Área</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Explora com Pulos,<br/>Ações e Clone</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node decision">Resgatou as<br/>3 Colmeias?</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node start">Porta Abre!<small>Avança de área</small></div>
+          </div>
+          <div class="flow-branches">
+            <div class="flow-branch">
+              <span class="badge badge-accent">Se esquecer colmeia</span>
+              <span>Uma seta pisca na borda da tela com aviso sonoro indicando o caminho de volta.</span>
+            </div>
+            <div class="flow-branch">
+              <span class="badge badge-violet">Extras opcionais</span>
+              <span><strong>3 Chaves</strong> abrem o Portal do Mini-Game · <strong>Sementes</strong> vão para o Jardim.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-box">
+          <img src="gdd-assets/rewind-puzzle-anim.svg" alt="Demonstração 1: Usando o Rewind para atravessar um bloco de puzzle" />
+          <div class="visual-caption">Exemplo 1 (Puzzle): deixando o Clone congelado do outro lado, Looppip aciona o botão e usa o Rewind para atravessar o bloco fechado.</div>
+        </div>
+
+        <div class="visual-box">
+          <img src="gdd-assets/rewind-espinhos-anim.svg" alt="Demonstração 2: Usando o Rewind para se proteger da queda nos espinhos" />
+          <div class="visual-caption">Exemplo 2 (Proteção): ao errar o salto e cair rumo aos espinhos, acionar o Rewind no ar salva Looppip levando-o de volta ao Clone.</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Voltar no Tempo (Rewind)</h3>
+            <p>Congela o mundo por um instante e puxa Looppip de volta até o Clone com um efeito de onda na tela. Recarrega em <strong>3 segundos</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Congelar Clone</h3>
+            <p>Deixa o Clone parado no lugar escolhido — ideal para criar um ponto seguro antes de um salto arriscado ou botão temporizado.</p>
+          </div>
+          <div class="card">
+            <h3>Chamar Clone & Zona Segura</h3>
+            <p>Puxa o Clone imediatamente para você. Em <strong>Zonas Seguras</strong>, tomar dano aciona o Rewind automaticamente para evitar frustração.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>O que faz</th><th>Teclado</th><th>Controle (Xbox / PS / Switch)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Andar e Nadar</strong></td><td>Setas <code>←</code> <code>→</code> <code>↓</code> <code>↑</code></td><td>Analógico esquerdo ou D-Pad</td></tr>
+              <tr><td><strong>Pular / Pulo Duplo</strong></td><td><code>↑</code></td><td><code>A</code> / <code>✕</code> / <code>B</code></td></tr>
+              <tr><td><strong>Correr</strong></td><td><code>Shift</code></td><td><code>RT</code> / <code>R2</code></td></tr>
+              <tr><td><strong>Botão de Ação</strong> <em>(falar, pegar, arremessar, chutar, pisão, ataque)</em></td><td><code>X</code></td><td><code>X</code> / <code>□</code> / <code>Y</code></td></tr>
+              <tr><td><strong>Voltar no Tempo (Rewind)</strong></td><td><code>Z</code></td><td><code>Y</code> / <code>△</code> / <code>X</code></td></tr>
+              <tr><td><strong>Chamar Clone / Congelar Clone</strong></td><td><code>A</code> / <code>S</code></td><td><code>LB</code> / <code>RB</code> (<code>L1</code> / <code>R1</code>)</td></tr>
+              <tr><td><strong>Pausar</strong></td><td><code>Esc</code></td><td><code>Start</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Sem Mouse nos Menus:</strong> O jogo foi feito para ser jogado confortavelmente no teclado ou controle (Xbox, PlayStation e Switch), trocando os ícones na tela automaticamente.
+        </div>
+      </section>
+
+      <!-- 03. Looppip, Escudos & Jardim -->
+      <section class="section" id="s3" data-roles="gd art">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">03</span> Looppip: Movimentos, Proteção e Jardim</h2>
+          <div class="role-tags">
+            <span class="badge badge-leaf">Game Design</span>
+            <span class="badge badge-violet">Pixel Art</span>
+          </div>
+        </div>
+
+        <div class="visual-box">
+          <img src="gdd-assets/movimentacao-anim.svg" alt="Animação dos movimentos principais de Looppip" />
+          <div class="visual-caption">Os 3 movimentos-chave de Looppip: Pulo + Pulo Duplo, Pisão (quebra chão/árvores) e Chute Lateral (quebra paredes).</div>
+        </div>
+
+        <div class="visual-box">
+          <img src="gdd-assets/escudos-camadas.svg" alt="Esquema de camadas de escudos e vida" />
+          <div class="visual-caption">Ordem exata de proteção quando Looppip sofre um golpe (cair em abismos ignora escudos e volta ao Checkpoint).</div>
+        </div>
+
+        <div class="flowchart">
+          <div class="flowchart-title">Como funciona o Jardim de Sementes (Colheita)</div>
+          <div class="flow-row">
+            <div class="flow-node start">1. Resgata Semente<small>Encontrada nas fases</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">2. Planta no Jardim<small>Em solo fértil</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">3. Vence Fases<small>A planta cresce sozinha</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node alt">4. Colhe Recompensa<small>Moedas, Pena ou Escudo</small></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Poderes & Skins</h3>
+            <ul>
+              <li><strong>Pena de Vento (Mundo 01):</strong> Libera rajadas de vento à distância, Chute Lateral no ar, protege o Pisão contra fogo e dá 1 escudo extra.</li>
+              <li><strong>Poderes dos Mundos 02–04:</strong> <span class="badge badge-tbd">A definir</span></li>
+              <li><strong>Skins:</strong> Diferentes visuais para Looppip (exibidos na vitrine ao final da Demo). A folhinha aparece quando está sem chapéu de cogumelo.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>As 5 Sementes do Jardim</h3>
+            <ul>
+              <li><strong>Beet</strong> (1 fase) → Chuva de <strong>50 moedas</strong></li>
+              <li><strong>Stella</strong> (1 fase) → <strong>1 Pena de Vento</strong></li>
+              <li><strong>Purploom</strong> (2 fases) → <strong>1 Mega Cogumelo</strong></li>
+              <li><strong>Onny</strong> (2 fases) → <strong>Vida extra</strong> <em>(em ajuste)</em></li>
+              <li><strong>Semente 5</strong> (3 fases) → <span class="badge badge-tbd">A definir</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Os 4 Mundos & Fases -->
+      <section class="section" id="s4" data-roles="gd marketing art audio">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">04</span> Os 4 Mundos & Fases</h2>
+          <div class="role-tags">
+            <span class="badge badge-leaf">Game Design</span>
+            <span class="badge badge-accent">Marketing</span>
+            <span class="badge badge-violet">Pixel Art</span>
+            <span class="badge badge-time">Áudio</span>
+          </div>
+        </div>
+
+        <div class="visual-box">
+          <img src="gdd-assets/mundos-jornada.svg" alt="Mapa visual dos 4 mundos de Looppip" />
+          <div class="visual-caption">Evolução temática dos 4 mundos: dos incêndios florestais até o avanço da Inteligência Artificial.</div>
+        </div>
+
+        <!-- Mundo 01 -->
+        <details class="world-card" open>
+          <summary>
+            <span>Mundo 01 — Lar em Chamas (Floresta & Cavernas)</span>
+            <span class="badge badge-leaf">Em Produção / Demo</span>
+          </summary>
+          <div class="world-body">
+            <div class="world-grid" style="margin-bottom:12px;">
+              <div class="world-info"><strong>Tema Principal</strong>Incêndios florestais ameaçando o lar da natureza.</div>
+              <div class="world-info"><strong>Inimigos & Chefe</strong>Criaturas de fogo (patrulheiro e atirador) e o chefe <strong>Fire God</strong> (derrotado com 5 golpes de água).</div>
+              <div class="world-info"><strong>Fases na Demo</strong>Tutorial (3 áreas) · Fase 01 (2 floresta + 1 caverna) · Fase 02 (2 caverna + Área Bônus).</div>
+              <div class="world-info tbd"><strong>Fase 03</strong>[A definir]</div>
+            </div>
+            <div class="visual-box" style="margin:0;">
+              <img class="pixel" src="../Assets/Sprites/UI/MainScreen/main-screen_bg2.png" alt="Arte da tela inicial mostrando floresta em chamas" />
+              <div class="visual-caption">Arte da tela inicial: a floresta em paz à direita contrastando com o incêndio ao fundo.</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mundo 02 -->
+        <details class="world-card" open>
+          <summary>
+            <span>Mundo 02 — Praia e Mar Poluídos</span>
+            <span class="badge badge-time">Conceito Definido</span>
+          </summary>
+          <div class="world-body">
+            <div class="world-grid">
+              <div class="world-info"><strong>Ambientação</strong>Ambiente aquático: praias, costa e fundo do mar.</div>
+              <div class="world-info"><strong>Tema Principal</strong>Poluição dos mares e do ar.</div>
+              <div class="world-info"><strong>Inimigos</strong><strong>Slimes de lodo</strong> formados pela sujeira acumulada no oceano.</div>
+              <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mundo 03 -->
+        <details class="world-card" open>
+          <summary>
+            <span>Mundo 03 — Floresta Industrializada</span>
+            <span class="badge badge-accent">Conceito Definido</span>
+          </summary>
+          <div class="world-body">
+            <div class="world-grid">
+              <div class="world-info"><strong>Ambientação</strong>Área industrializada da floresta — já sem árvores ou com pouquíssimas árvores restantes.</div>
+              <div class="world-info"><strong>Tema Principal</strong>Desmatamento e industrialização descontrolada.</div>
+              <div class="world-info"><strong>Inimigos</strong><strong>Monstros feitos de mecanismos e maquinários</strong>, baseados em ferramentas industriais.</div>
+              <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Mundo 04 -->
+        <details class="world-card" open>
+          <summary>
+            <span>Mundo 04 — Avanço da Inteligência Artificial</span>
+            <span class="badge badge-violet">Conceito Definido</span>
+          </summary>
+          <div class="world-body">
+            <div class="world-grid">
+              <div class="world-info"><strong>Ambientação</strong>Ambiente de alta tecnologia dominado por sistemas de IA. <em>[Detalhes visuais: A definir]</em></div>
+              <div class="world-info"><strong>Tema Principal</strong>O avanço da Inteligência Artificial.</div>
+              <div class="world-info"><strong>Inimigos</strong><strong>IAs sofisticadas</strong> que copiam o comportamento do jogador e executam movimentos complexos.</div>
+              <div class="world-info tbd"><strong>Poder Elementar / Upgrade</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Fases, Áreas e Chefe</strong>[A definir]</div>
+              <div class="world-info tbd"><strong>Trilha Sonora & Puzzles Exclusivos</strong>[A definir]</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="card" style="margin-top:14px;">
+          <h3>Peças de Quebra-Cabeça Prontas para Montar Fases</h3>
+          <ul>
+            <li><strong>Blocos Rachados:</strong> Chão quebra com Pisão; parede quebra com Chute Lateral.</li>
+            <li><strong>Plataformas Frágeis e Móveis:</strong> Caem após tremer 1s (e voltam depois) ou se movem entre dois pontos.</li>
+            <li><strong>Botões Coloridos e Temporizados:</strong> Alternam blocos de cor ou abrem passagens por poucos segundos (ótimos para usar com o Clone!).</li>
+            <li><strong>Planta d'Água + Fogo:</strong> Chutar a planta solta uma bomba d'água que apaga chamas e derrota inimigos de fogo.</li>
+            <li><strong>Paredes Secretas & Árvores:</strong> Paredes ficam transparentes ao entrar; Pisão perto de árvores derruba prêmios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 05. Itens, Inimigos & Mini-Games -->
+      <section class="section" id="s5" data-roles="gd art">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">05</span> Colecionáveis, Inimigos e Mini-Games</h2>
+          <div class="role-tags">
+            <span class="badge badge-leaf">Game Design</span>
+            <span class="badge badge-violet">Pixel Art</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mundo</th><th>Inimigo</th><th>Como age</th><th>Como derrotar</th></tr></thead>
+            <tbody>
+              <tr><td><strong>01</strong></td><td><strong>Fire Zin</strong></td><td>Patrulha plataformas. <strong>Pular na cabeça machuca Looppip!</strong></td><td>Vento ou Água</td></tr>
+              <tr><td><strong>01</strong></td><td><strong>Flame Zon</strong></td><td>Estacionário; atira bolas de fogo que deixam chamas no chão.</td><td>Vento ou Água</td></tr>
+              <tr><td><strong>01</strong></td><td><strong>Fire God</strong> <em>(Chefe)</em></td><td>Fecha a arena, patrulha, lança fogo e invoca chuva de meteoros.</td><td>5 acertos de Água</td></tr>
+              <tr><td><strong>02</strong></td><td><strong>Slimes de Lodo</strong></td><td>Criaturas viscosas feitas da sujeira do oceano.</td><td><span class="badge badge-tbd">A definir</span></td></tr>
+              <tr><td><strong>03</strong></td><td><strong>Monstros Mecânicos</strong></td><td>Feitos de mecanismos, maquinários e ferramentas industriais.</td><td><span class="badge badge-tbd">A definir</span></td></tr>
+              <tr><td><strong>04</strong></td><td><strong>IAs Avançadas</strong></td><td>Copiam o comportamento do jogador e fazem movimentos complexos.</td><td><span class="badge badge-tbd">A definir</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Mini-Game 01 — Roleta das 8 Caixas <span class="badge badge-leaf">Demo</span></h3>
+            <p>Aberto ao juntar <strong>3 Chaves</strong> na área. O Clone gira em círculo por 8 caixas em <strong>3 rodadas</strong> cada vez mais rápidas. Aperte <strong>Voltar no Tempo</strong> na hora certa para ganhar combos de moedas, Cogumelos ou Pena de Vento — e volte exatamente para onde estava!</p>
+          </div>
+          <div class="card">
+            <h3>Mini-Game 02 — Sobrevivência 360º <span class="badge badge-accent">Protótipo</span></h3>
+            <p>60 segundos girando uma arma d'água contra ondas de inimigos, usando o Rewind para afastá-los e estourando bolhas de prêmios (jato contínuo, cogumelo, pena ou flor roxa).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Direção de Arte & Pixel Art -->
+      <section class="section" id="s6" data-roles="art">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">06</span> Direção de Arte & Pixel Art</h2>
+          <div class="role-tags"><span class="badge badge-violet">Pixel Art</span></div>
+        </div>
+
+        <div class="visual-box">
+          <img class="pixel" src="../Assets/Images/sc_W01L02A01.png" alt="Print real do jogo mostrando HUD e cenário" />
+          <div class="visual-caption">Print real: leitura limpa da interface (rosto e 4 folhas de vida à esquerda; moedas e colmeias à direita).</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Padrão Visual</h3>
+            <ul>
+              <li><strong>Resolução Base:</strong> <code>640×360</code> pixels, ampliada sem borrar para HD (2×) e Full HD (3×).</li>
+              <li><strong>Contraste por Mundo:</strong> Verde/laranja no Mundo 1 · Azul/lodo no Mundo 2 · Cinza/ferrugem no Mundo 3 · Neon/tecnologia no Mundo 4.</li>
+              <li><strong>Profundidade:</strong> Fundos em camadas que se movem em velocidades diferentes (efeito Parallax).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Animações, Skins & Efeitos</h3>
+            <ul>
+              <li><strong>Regra de Ouro das Skins:</strong> Toda nova skin de Looppip precisa manter exatamente a mesma quantidade e ordem de quadros da roupa padrão.</li>
+              <li><strong>Feedback do Tempo:</strong> Onda circular de distorção na tela + partículas próprias para aparecer, pausar e reposicionar o Clone.</li>
+              <li><strong>Fontes:</strong> Pixeladas para idiomas latinos; troca automática para fonte legível em Chinês.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. Áudio e Música -->
+      <section class="section" id="s7" data-roles="audio">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">07</span> Áudio e Música</h2>
+          <div class="role-tags"><span class="badge badge-time">Áudio</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Direção Sonora</h3>
+            <ul>
+              <li><strong>Música contínua:</strong> Não corta ao trocar de área dentro do mesmo ambiente.</li>
+              <li><strong>Efeitos de ambiente:</strong> Som abafado automático debaixo d'água e ambiência própria nas cavernas.</li>
+              <li><strong>Dicas sonoras:</strong> Alerta suave para colmeias esquecidas e som contínuo perto de Flores Roxas escondidas.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Trilhas por Mundo</h3>
+            <ul>
+              <li><strong>Mundo 01 + Menus + Mini-Game:</strong> ✅ Já integradas (11 trilhas e 40 efeitos sonoros).</li>
+              <li><strong>Mundo 02 (Praia/Mar):</strong> <span class="badge badge-tbd">A definir</span></li>
+              <li><strong>Mundo 03 (Industrial):</strong> <span class="badge badge-tbd">A definir</span></li>
+              <li><strong>Mundo 04 (IA):</strong> <span class="badge badge-tbd">A definir</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. Guia Técnico (Exclusivo Dev) -->
+      <section class="section" id="s8" data-roles="dev">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num">08</span> Guia Técnico <span style="font-size:14px;font-weight:500;color:var(--text-muted);">(Exclusivo Programação)</span></h2>
+          <div class="role-tags"><span class="badge badge-time">Programação</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Engine & Regras Unity 6.3 LTS</h3>
+            <ul>
+              <li><strong>Stack:</strong> Unity <code>6000.3.25f1</code> · URP 2D <code>17.3.0</code> · Input System <code>1.20.0</code> · Cinemachine · DOTween · FMOD · Localization · Steamworks.NET · Analytics <code>6.3.0</code>.</li>
+              <li><strong>APIs Obrigatórias:</strong> <code>rbody.linearVelocity</code> e <code>rbody.bodyType</code>. <code>PixelPerfectCamera</code> em <code>UnityEngine.Rendering.Universal</code>.</li>
+              <li><strong>Pausa Temporal:</strong> Não usa <code>Time.timeScale = 0</code>; entidades leem <code>PlayerController.Instance.timeIsPaused</code>.</li>
+              <li><strong>Convenções:</strong> Namespace global em <code>Assets/Scripts/</code>, arquivos UTF-8, <code>UnityYAMLMerge</code> para cenas/prefabs.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Save, WebGL & Pendências</h3>
+            <ul>
+              <li><strong>Save JSON:</strong> <code>save_slot0..3.json</code> (single-slot na Demo). Salva na entrada da área e ao concluir Level.</li>
+              <li><strong>WebGL (Spawndd):</strong> Proteger <code>Gamepad.SetMotorSpeeds</code> com <code>#if UNITY_WEBGL && !UNITY_EDITOR</code>; aguardar <code>HaveAllBanksLoaded</code> no FMOD; Exit volta à <code>Title</code>.</li>
+              <li><strong>LGPD/GDPR:</strong> Usar apenas <code>EndUserConsent</code> (nunca misturar com <code>Start/StopDataCollection</code>).</li>
+              <li><strong>Pendências:</strong> Conflito <code>S</code>/<code>RB</code>, salvar <code>HarvestSystem</code>/<code>specialCoinIDList</code> e remover cheats BGS.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Looppip — Guia Oficial de Design · Petal Twirl Studio</span>
+        <span>Versão do Projeto: 0.4.0-alpha.3</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Lightbox para ampliar prints -->
+  <div id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Imagem ampliada" />
+  </div>
+
+  <script>
+    // Tema claro/escuro
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('looppip-gdd-theme') || 'dark';
+    root.setAttribute('data-theme', savedTheme);
+    function updateIcons() {
+      const icon = root.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+      document.getElementById('theme-toggle').textContent = icon;
+      document.getElementById('theme-toggle-mobile').textContent = icon;
+    }
+    updateIcons();
+    function toggleTheme() {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('looppip-gdd-theme', next);
+      updateIcons();
+    }
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+    // Menu mobile
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Filtro por área + Busca instantânea integrados
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const progressBar = document.getElementById('progress-bar');
+    let activeRole = 'all';
+    let searchQuery = '';
+
+    function applyFilters(scrollToTop = false) {
+      let firstVisibleId = null;
+      sections.forEach(sec => {
+        const matchesRole = activeRole === 'all' || (sec.dataset.roles || '').split(' ').includes(activeRole);
+        const matchesSearch = !searchQuery || sec.textContent.toLowerCase().includes(searchQuery);
+        const visible = matchesRole && matchesSearch;
+
+        sec.classList.toggle('hidden-role', !matchesRole);
+        sec.classList.toggle('hidden-search', !matchesSearch);
+
+        if (visible && !firstVisibleId) firstVisibleId = sec.id;
+
+        // Oculta também o link correspondente no menu lateral
+        const navItem = document.querySelector(`.nav-link[href="#${sec.id}"]`)?.parentElement;
+        if (navItem) navItem.classList.toggle('hidden-nav', !visible);
+      });
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      updateScrollSpy(firstVisibleId);
+    }
+
+    document.querySelectorAll('#role-pills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#role-pills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeRole = pill.dataset.role;
+        applyFilters(true);
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      applyFilters(false);
+    });
+
+    // Barra de progresso e scroll-spy (apenas seções visíveis)
+    function updateScrollSpy(fallbackId = null) {
+      const y = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? `${(y / h) * 100}%` : '0%';
+      let cur = fallbackId;
+      sections.forEach(s => {
+        if (s.offsetParent !== null) {
+          if (!cur) cur = s.id;
+          if (s.offsetTop - 120 <= y) cur = s.id;
+        }
+      });
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+    }
+    window.addEventListener('scroll', () => updateScrollSpy(), { passive: true });
+
+    // Lightbox nos prints do jogo
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('img.pixel').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="100%" height="auto" role="img" aria-label="Animação do Clone Temporal e Volta no Tempo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13222b"/>
+      <stop offset="100%" stop-color="#1c3330"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="22%" stop-color="#22c55e"/>
+      <stop offset="23%" stop-color="#6b4226"/>
+      <stop offset="100%" stop-color="#3b2314"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="760" height="220" rx="14" fill="url(#sky)"/>
+
+  <!-- Título superior -->
+  <text x="20" y="28" fill="#e8efe9" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">COMO FUNCIONA O CLONE TEMPORAL E A VOLTA NO TEMPO (REWIND)</text>
+  <text x="20" y="46" fill="#98aba0" font-family="Inter,Segoe UI,sans-serif" font-size="11.5">O Clone repete seus passos 3 segundos atrás — você pode congelá-lo ou voltar até ele a qualquer momento.</text>
+
+  <!-- Plataformas -->
+  <rect x="24" y="158" width="290" height="44" rx="6" fill="url(#ground)"/>
+  <rect x="430" y="158" width="306" height="44" rx="6" fill="url(#ground)"/>
+
+  <!-- Perigo / Abismo no meio -->
+  <text x="372" y="186" text-anchor="middle" fill="#fb7185" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700">ABISMO / PERIGO</text>
+  <path d="M322 195 L334 182 L346 195 L358 182 L370 195 L382 182 L394 195 L406 182 L418 195" fill="none" stroke="#fb7185" stroke-width="2" opacity="0.7"/>
+
+  <!-- Linha tracejada de trajetória de volta (Rewind) -->
+  <path d="M585 130 Q395 65 205 130" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.3">
+    <animate attributeName="opacity" values="0.15;0.15;0.95;0.95;0.15" keyTimes="0;0.52;0.62;0.78;1" dur="6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Anel de distorção do Rewind na chegada -->
+  <circle cx="205" cy="136" r="8" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0" filter="url(#glow)">
+    <animate attributeName="r" values="6;6;42;6" keyTimes="0;0.62;0.76;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.62;0.68;0.78;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Clone Temporal (Ciano translúcido) -->
+  <g filter="url(#glow)">
+    <animateTransform attributeName="transform" type="translate"
+      values="90,126; 205,126; 205,126; 205,126; 90,126"
+      keyTimes="0;0.35;0.75;0.82;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0.85;0.85;0.2;0.85" keyTimes="0;0.65;0.72;0.78;1" dur="6s" repeatCount="indefinite"/>
+    <!-- Corpo do Clone -->
+    <ellipse cx="0" cy="14" rx="13" ry="15" fill="#38bdf8" opacity="0.75"/>
+    <path d="M-2 -2 Q-10 -12 -2 -14 Q6 -10 2 -1" fill="#7dd3fc"/>
+    <circle cx="-4" cy="11" r="2" fill="#0d1210"/>
+    <circle cx="5" cy="11" r="2" fill="#0d1210"/>
+    <!-- Selo de Âncora / Pausa -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.38;0.65;0.72;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="-34" y="-34" width="68" height="18" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+      <text x="0" y="-22" text-anchor="middle" fill="#38bdf8" font-family="Inter,Segoe UI,sans-serif" font-size="9.5" font-weight="700">⏸ CLONE</text>
+    </g>
+  </g>
+
+  <!-- Looppip (Protagonista) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="205,126; 370,82; 585,126; 585,126; 205,126; 205,126"
+      keyTimes="0;0.22;0.45;0.58;0.72;1" dur="6s" repeatCount="indefinite"/>
+    <!-- Corpo laranja-dourado -->
+    <ellipse cx="0" cy="14" rx="14" ry="16" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+    <!-- Folha verde na cabeça -->
+    <path d="M-2 -2 Q-12 -14 -2 -16 Q7 -11 2 -1" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+    <!-- Olhos e bochechas -->
+    <circle cx="-4" cy="11" r="2" fill="#1c1917"/>
+    <circle cx="5" cy="11" r="2" fill="#1c1917"/>
+    <circle cx="-8" cy="15" r="2" fill="#fb7185" opacity="0.7"/>
+    <circle cx="9" cy="15" r="2" fill="#fb7185" opacity="0.7"/>
+    <!-- Ampulheta -->
+    <rect x="8" y="13" width="7" height="10" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>
+  </g>
+
+  <!-- Legenda dinâmica de etapas -->
+  <g font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600">
+    <rect x="20" y="62" width="170" height="24" rx="12" fill="#141c18" stroke="#4ade80" stroke-width="1"/>
+    <text x="105" y="78" text-anchor="middle" fill="#4ade80">1. Looppip avança e salta</text>
+
+    <rect x="202" y="62" width="188" height="24" rx="12" fill="#141c18" stroke="#38bdf8" stroke-width="1"/>
+    <text x="296" y="78" text-anchor="middle" fill="#38bdf8">2. Clone segue 3s atrás (ou pausa)</text>
+
+    <rect x="402" y="62" width="206" height="24" rx="12" fill="#141c18" stroke="#f4b942" stroke-width="1"/>
+    <text x="505" y="78" text-anchor="middle" fill="#f4b942">3. Rewind: volta seguro ao Clone</text>
+  </g>
+</svg>

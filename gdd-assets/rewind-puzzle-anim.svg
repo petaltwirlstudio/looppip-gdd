@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="100%" height="auto" role="img" aria-label="Demonstração 1: Usando o Rewind para atravessar um bloco de puzzle">
+  <defs>
+    <linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141e28"/>
+      <stop offset="100%" stop-color="#1b2c2b"/>
+    </linearGradient>
+    <linearGradient id="groundP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="22%" stop-color="#22c55e"/>
+      <stop offset="23%" stop-color="#6b4226"/>
+      <stop offset="100%" stop-color="#3b2314"/>
+    </linearGradient>
+    <filter id="glowP" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="760" height="230" rx="14" fill="url(#skyP)"/>
+
+  <!-- Cabeçalho -->
+  <text x="20" y="28" fill="#e8efe9" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">EXEMPLO 1 — ATRAVESSAR UM BLOCO DE PUZZLE COM REWIND</text>
+  <text x="20" y="46" fill="#98aba0" font-family="Inter,Segoe UI,sans-serif" font-size="11.5">Deixe o Clone congelado do outro lado: mesmo quando o bloco fecha, o Rewind atravessa a parede.</text>
+
+  <!-- Etapas com espaçamento confortável -->
+  <g font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="600">
+    <rect x="20" y="60" width="215" height="24" rx="12" fill="#141c18" stroke="#38bdf8" stroke-width="1"/>
+    <text x="127" y="76" text-anchor="middle" fill="#38bdf8">1. Congela o Clone além do bloco</text>
+
+    <rect x="247" y="60" width="215" height="24" rx="12" fill="#141c18" stroke="#a78bfa" stroke-width="1"/>
+    <text x="354" y="76" text-anchor="middle" fill="#a78bfa">2. Aciona botão e bloco fecha</text>
+
+    <rect x="474" y="60" width="232" height="24" rx="12" fill="#141c18" stroke="#f4b942" stroke-width="1"/>
+    <text x="590" y="76" text-anchor="middle" fill="#f4b942">3. Rewind atravessa o bloco sólido!</text>
+  </g>
+
+  <!-- Chão contínuo -->
+  <rect x="24" y="168" width="712" height="44" rx="6" fill="url(#groundP)"/>
+
+  <!-- Botão / Switch à esquerda -->
+  <g transform="translate(115, 160)">
+    <rect x="-18" y="0" width="36" height="8" rx="3" fill="#475569"/>
+    <rect x="-12" y="-7" width="24" height="7" rx="3" fill="#a78bfa">
+      <animate attributeName="y" values="-7;-7;-2;-2;-7" keyTimes="0;0.38;0.44;0.9;1" dur="6.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="0" y="25" text-anchor="middle" fill="#ddd6fe" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">BOTÃO</text>
+  </g>
+
+  <!-- Bloco de Puzzle no meio (começa aberto/pontilhado e fecha sólido ao apertar o botão) -->
+  <g transform="translate(358, 98)">
+    <!-- Moldura aberta (pontilhada) -->
+    <rect x="0" y="0" width="44" height="70" rx="6" fill="#a78bfa" fill-opacity="0.1" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <!-- Bloco sólido (fecha quando aperta o botão) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.4;0.46;0.92;1" dur="6.5s" repeatCount="indefinite"/>
+      <rect x="0" y="0" width="44" height="70" rx="6" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+      <line x1="8" y1="14" x2="36" y2="14" stroke="#a78bfa" stroke-width="2" opacity="0.6"/>
+      <line x1="8" y1="35" x2="36" y2="35" stroke="#a78bfa" stroke-width="2" opacity="0.6"/>
+      <line x1="8" y1="56" x2="36" y2="56" stroke="#a78bfa" stroke-width="2" opacity="0.6"/>
+      <text x="22" y="-7" text-anchor="middle" fill="#ddd6fe" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">FECHADO</text>
+    </g>
+  </g>
+
+  <!-- Colmeia / Objetivo à direita -->
+  <g transform="translate(650, 134)">
+    <ellipse cx="0" cy="14" rx="13" ry="15" fill="#f4b942" stroke="#92400e" stroke-width="1.5"/>
+    <line x1="-11" y1="9" x2="11" y2="9" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="-12" y1="16" x2="12" y2="16" stroke="#b45309" stroke-width="1.5"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#fde68a" font-family="Inter,Segoe UI,sans-serif" font-size="10" font-weight="700">SAÍDA</text>
+  </g>
+
+  <!-- Linha de teleporte do Rewind atravessando o bloco -->
+  <line x1="150" y1="148" x2="515" y2="148" stroke="#38bdf8" stroke-width="3" stroke-dasharray="7 5" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.95;0.95;0" keyTimes="0;0.58;0.64;0.82;0.9" dur="6.5s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Anel de distorção na chegada (além do bloco) -->
+  <circle cx="520" cy="148" r="8" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0" filter="url(#glowP)">
+    <animate attributeName="r" values="6;6;42;6" keyTimes="0;0.66;0.8;1" dur="6.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.66;0.72;0.82;1" dur="6.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Clone congelado além do bloco -->
+  <g transform="translate(520, 136)" filter="url(#glowP)">
+    <animate attributeName="opacity" values="0.9;0.9;0.9;0.15;0.9" keyTimes="0;0.68;0.76;0.82;1" dur="6.5s" repeatCount="indefinite"/>
+    <ellipse cx="0" cy="14" rx="13" ry="15" fill="#38bdf8" opacity="0.78"/>
+    <path d="M-2 -2 Q-10 -12 -2 -14 Q6 -10 2 -1" fill="#7dd3fc"/>
+    <circle cx="-4" cy="11" r="2" fill="#0d1210"/>
+    <circle cx="5" cy="11" r="2" fill="#0d1210"/>
+    <rect x="-34" y="-34" width="68" height="18" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="0" y="-22" text-anchor="middle" fill="#38bdf8" font-family="Inter,Segoe UI,sans-serif" font-size="9.5" font-weight="700">⏸ CLONE</text>
+  </g>
+
+  <!-- Looppip: vai até o botão na esquerda, bloco fecha, e usa Rewind atravessando direto para o Clone -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="500,136; 130,136; 130,136; 520,136; 605,136; 500,136"
+      keyTimes="0;0.4;0.62;0.74;0.92;1" dur="6.5s" repeatCount="indefinite"/>
+    <ellipse cx="0" cy="14" rx="14" ry="16" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+    <path d="M-2 -2 Q-12 -14 -2 -16 Q7 -11 2 -1" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+    <circle cx="-4" cy="11" r="2" fill="#1c1917"/>
+    <circle cx="5" cy="11" r="2" fill="#1c1917"/>
+    <circle cx="-8" cy="15" r="2" fill="#fb7185" opacity="0.7"/>
+    <circle cx="9" cy="15" r="2" fill="#fb7185" opacity="0.7"/>
+    <rect x="8" y="13" width="7" height="10" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>
+  </g>
+</svg>
